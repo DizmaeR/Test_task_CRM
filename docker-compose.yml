@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    restart: always
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data  # монтируем локальную папку для сохранения БД
+    networks:
+      - test_network
+
+networks:
+  test_network:
+    driver: bridge
